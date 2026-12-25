@@ -174,12 +174,12 @@ static void sim_adc_trigger(struct avr_irq_t *irq, uint32_t value, void *param) 
 }
 
 __attribute__((unused)) static void adc_wave(sim_wave_fn fn) {
-  static int hooked;
+  static avr_t *hooked_on;                 /* a test may sim_load() a new chip */
   sim_wave = fn;
-  if (!hooked) {
+  if (hooked_on != sim) {
     avr_irq_register_notify(avr_io_getirq(sim, AVR_IOCTL_ADC_GETIRQ, ADC_IRQ_OUT_TRIGGER),
                             sim_adc_trigger, NULL);
-    hooked = 1;
+    hooked_on = sim;
   }
 }
 
