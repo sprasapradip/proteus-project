@@ -11,6 +11,7 @@
 #ifndef SIMTEST_H
 #define SIMTEST_H
 
+#include <math.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -143,6 +144,60 @@ static void sim_load(const char *elf) {
   sim->log = getenv("SIM_ECHO") ? LOG_OUTPUT : LOG_NONE;
   avr_irq_register_notify(avr_io_getirq(sim, AVR_IOCTL_UART_GETIRQ('0'), UART_IRQ_OUTPUT),
                           sim_uart_byte, NULL);
+}
+
+
+/* ---- analog waveforms ---------------------------------------------------
+ * For mains-type signals the test gives a function of time instead of a
+ * fixed voltage. simavr asks for the input voltage at the moment each ADC
+ * conversion starts (ADC_IRQ_OUT_TRIGGER), so every sample the firmware
+ * takes sees the waveform value at its own instant, like a real signal.
+ *   static double wave(int ch, double t_s) { return 2500 + 1000*sin(2*M_PI*50*t_s); }
+ *   adc_wave(wave);
+ * Return the voltage in millivolts. Channels the function does not care
+ * about can return a negative number to keep the last adc_set_mv() value. */
+typedef double (*sim_wave_fn)(int ch, double t_s);
+static sim_wave_fn sim_wave;
+
+__attribute__((unused)) static double sim_time_s(void) {
+  return (double)sim->cycle / (double)SIM_F_CPU;
+}
+
+static void sim_adc_trigger(struct avr_irq_t *irq, uint32_t value, void *param) {
+  (void)irq; (void)param;
+  union { avr_adc_mux_t mux; uint32_t v; } e = { .v = value };
+  if (!sim_wave || e.mux.kind != ADC_MUX_SINGLE) return;
+  double mv = sim_wave((int)e.mux.src, sim_time_s());
+  if (mv < 0) return;
+  if (mv > 5000) mv = 5000;
+  avr_raise_irq(avr_io_getirq(sim, AVR_IOCTL_ADC_GETIRQ, ADC_IRQ_ADC0 + e.mux.src), (uint32_t)(mv + 0.5));
+}
+
+__attribute__((unused)) static void adc_wave(sim_wave_fn fn) {
+  static int hooked;
+  sim_wave = fn;
+  if (!hooked) {
+    avr_irq_register_notify(avr_io_getirq(sim, AVR_IOCTL_ADC_GETIRQ, ADC_IRQ_OUT_TRIGGER),
+                            sim_adc_trigger, NULL);
+    hooked = 1;
+  }
+}
+
+/* ---- registers and RAM ---------------------------------------------------- */
+/* 16-bit I/O register by data-space address of its low byte (e.g. OCR1A 0x88). */
+__attribute__((unused)) static unsigned reg16(unsigned addr) {
+  return sim->data[addr] | (sim->data[addr + 1] << 8);
+}
+
+/* Text sent by the firmware since a mark, as a NUL-terminated pointer. */
+__attribute__((unused)) static const char *uart_text(size_t mark) { return sim_uart + mark; }
+
+/* Last number printed after a label, e.g. uart_value(m, "PF=") -> 0.98. NAN if absent. */
+__attribute__((unused)) static double uart_value(size_t mark, const char *label) {
+  const char *p = sim_uart + mark, *hit = NULL;
+  while ((p = strstr(p, label)) != NULL) { hit = p; p += strlen(label); }
+  if (!hit) return 0.0 / 0.0;
+  return atof(hit + strlen(label));
 }
 
 /* ---- results ------------------------------------------------------------ */
