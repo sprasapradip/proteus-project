@@ -25,6 +25,7 @@ enum { RUN = 2, DIR = 4, FAULT = 7, SD = 8, RESET = 17, U_PWM = 6, V_PWM = 9, W_
 static double du[NS], dv[NS], dw[NS];
 static int ns;
 static double t_s = 0;
+static unsigned long long steps = 0;
 #define STEP 250e-6
 
 /* ---- PWM edges on leg U ------------------------------------------------- */
@@ -43,7 +44,7 @@ static void run(double seconds, int record) {
   long n = (long)(seconds / STEP + 0.5);
   if (record) ns = 0;
   for (long k = 0; k < n; k++) {
-    avr_cycle_count_t target = sim->cycle + (avr_cycle_count_t)(SIM_F_CPU * STEP);
+    avr_cycle_count_t target = (avr_cycle_count_t)(++steps * (SIM_F_CPU * STEP));   /* absolute: no drift */
     while (sim->cycle < target) {
       int st = avr_run(sim);
       if (st == cpu_Done || st == cpu_Crashed) { printf("CPU stopped\n"); exit(2); }
