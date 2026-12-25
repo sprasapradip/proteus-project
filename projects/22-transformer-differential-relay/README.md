@@ -27,7 +27,7 @@ Timer1 samples HV (A0) and LV (A1) alternately at 3200 conversions/s, so 32 samp
 - the fundamental of HV and of LV, giving the magnitudes for the bias current
 - the fundamental, 2nd harmonic and 5th harmonic of the **differential sample** i_d[n] = i_HV[n]·k_HV + i_LV[n]·k_LV (per unit × 128)
 
-**Skew correction.** HV is converted 78 µs (1.4°) before LV. Each differential sample uses the newest HV sample and LV interpolated to that instant (the average of the LV samples either side). Without it, every through current shows a false differential. A version where I paired the wrong samples gave 0.2 pu at full load, which the test caught.
+**Skew correction.** HV is converted one tick, 312.5 µs (5.6° at 50 Hz), before LV. Each differential sample uses the newest HV sample and LV interpolated to that instant (the average of the LV samples either side). Without it, every through current shows a false differential. A version where I paired the wrong samples gave 0.2 pu at full load, which the test caught.
 
 **Characteristic, in per unit:**
 

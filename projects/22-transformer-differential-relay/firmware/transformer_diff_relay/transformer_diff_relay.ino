@@ -87,7 +87,7 @@ ISR(TIMER1_COMPA_vect) {
     // Differential sample at the HV sampling instant. The newest HV sample
     // (xh) was taken one tick before this LV sample and one tick after the
     // previous LV sample, so LV at that instant is the average of the two.
-    // Without this the 78 us between the conversions (1.4 deg) shows up as
+    // Without this the 312.5 us between the conversions (5.6 deg) shows up as
     // false differential on every through current.
     if (havePrev) {
       int16_t lvAtHv = (xlPrev + xl) / 2;

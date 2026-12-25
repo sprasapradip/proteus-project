@@ -23,7 +23,7 @@ A class-S style power quality meter on an Arduino Uno. It measures true RMS, act
 
 **Sampling locked to the mains.** Timer1 interrupts at 128·f. Each interrupt reads the conversion that just finished and starts the next one on the other channel, so V and I each get exactly N = 64 samples per cycle. After every cycle the firmware measures the period from the zero crossings and retunes Timer1 (OCR1A = F_CPU / (2·N·f) − 1, a resolution of 0.02 Hz). The DFT therefore always covers one whole cycle. At 49.5 Hz a fixed 3200 Hz sampler would leak about 1 % of the fundamental into every harmonic bin. With the retuning, THD on a clean sine reads 0.08 %.
 
-**Skew correction.** One ADC means I is sampled half a sample period (78 µs, 1.4° at 50 Hz) after V. For active power the firmware multiplies each I sample by the average of the V samples on either side of it, which is V at the instant I was taken. In the DFT, every current harmonic is rotated back by πh/N for the same reason.
+**Skew correction.** One ADC means I is sampled half a sample period (156 µs, 2.8° at 50 Hz) after V. For active power the firmware multiplies each I sample by the average of the V samples on either side of it, which is V at the instant I was taken. In the DFT, every current harmonic is rotated back by πh/N for the same reason.
 
 **Nothing is missed.** RMS and power sums are done in the interrupt and handed to `loop()` through a 4-cycle queue. The DFT, about 60 ms of floating-point maths, is spread over loop passes one harmonic at a time. A cycle boundary starts each capture, so the DFT never sees a cut-up cycle. The `lost=` field in the output counts cycles that didn't fit in the queue. It stays at 0.
 
