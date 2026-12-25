@@ -3,7 +3,7 @@
 [![firmware](https://github.com/sprasapradip/proteus-project/actions/workflows/firmware.yml/badge.svg)](https://github.com/sprasapradip/proteus-project/actions/workflows/firmware.yml)
 ![Proteus 8](https://img.shields.io/badge/Proteus-8.x-0b7a75)
 ![Arduino Uno](https://img.shields.io/badge/Arduino-Uno%20%2F%20ATmega328P-00979D)
-![Projects](https://img.shields.io/badge/projects-15-1f6feb)
+![Projects](https://img.shields.io/badge/projects-35-1f6feb)
 ![License](https://img.shields.io/badge/license-All%20rights%20reserved-d62828)
 
 Electronics projects I've designed and simulated in Proteus. They start with my first power supply and op-amp circuits from 2023 and go up to firmware for real installations, like the traffic controller for 8 junctions. Every microcontroller project comes with its source, a ready HEX file for Proteus, wiring diagrams and an automatic simulator test.
@@ -30,11 +30,47 @@ I'm Pradip Subedi, an electrical engineering student from Nepal. Most of these p
 | 14 | [Railway level crossing](projects/14-railway-level-crossing) | Both directions, two trains at once, long trains, gateman key, stuck-sensor fault | New, tested |
 | 15 | [Vehicle speed detector v2](projects/15-vehicle-speed-detector) | Speed, direction, length and class, tailgating, big speed display, 85th percentile stats, EEPROM violation log, PIN-protected settings, survey report. Live browser demo for Kathmandu, Pokhara, Chitwan and Hetauda | New, tested |
 
+### Power systems, power electronics and DSP (16–30)
+
+Graduate-level projects. Each one comes with a closed-loop or waveform-level simulator test of its own physics, and a README covering the theory, the design decisions, the bugs the tests caught, and references.
+
+| # | Project | What's inside | Status |
+|---|---|---|---|
+| 16 | [Power quality analyzer](projects/16-power-quality-analyzer) | Frequency-locked sampling, V/I rms, P/Q/S/pf, harmonics to the 15th, THD, sag/swell/interruption events | Tested |
+| 17 | [MPPT solar charge controller](projects/17-mppt-solar-charge-controller) | Synchronous buck, P&O and incremental conductance, global scan for partial shading, 3-stage LiFePO4 charging | Tested |
+| 18 | [DC motor PID with autotune](projects/18-dc-motor-pid-autotune) | Step identification, relay autotune (Åström–Hägglund), 2-DOF PID, feedforward, anti-windup, bumpless restart | Tested |
+| 19 | [Three-phase SPWM V/f inverter](projects/19-three-phase-spwm-vf-inverter) | DDS sine PWM, third-harmonic injection, V/f with boost, ramps, DC bus and desat protection | Tested |
+| 20 | [IDMT overcurrent relay](projects/20-idmt-overcurrent-relay) | IEC 60255 and IEEE curves, 50/51 and 50N/51N, thermal reset, event log | Tested |
+| 21 | [UFLS + ROCOF relay](projects/21-ufls-rocof-relay) | Period timing, least-squares ROCOF, 4 shedding stages, restoration, loss of signal | Tested |
+| 22 | [Transformer differential relay](projects/22-transformer-differential-relay) | 87T with dual-slope bias, 2nd and 5th harmonic restraint, high-set, CT ratio matching | Tested |
+| 23 | [APFC relay](projects/23-apfc-relay) | 6 capacitor steps, FIFO switching, discharge lockout, harmonics-aware fallback | Tested |
+| 24 | [4S LiFePO4 BMS](projects/24-bms-4s-lifepo4) | Cell protections, passive balancing, coulomb counting, capacity learning, SoH | Tested |
+| 25 | [Synchro-check relay + auto-synchroniser](projects/25-synchro-check-relay) | Slip, angle and ΔV windows, breaker-time compensation, governor and AVR pulses, dead bus | Tested |
+| 26 | [Motor protection relay](projects/26-motor-protection-relay) | Symmetrical components, IEC 60255-149 thermal model, phase loss, stall, dry pump, starts per hour | Tested |
+| 27 | [Micro-hydro ELC](projects/27-micro-hydro-elc) | Triac ballast with a linearised power curve, PI on frequency, runaway dump, overload alarm | Tested |
+| 28 | [Distance protection, mho](projects/28-distance-protection-mho) | 3 zones, phase-comparator mho, memory polarisation, load blinder | Tested |
+| 29 | [DSP filter lab](projects/29-dsp-filter-lab) | FIR, IIR notch, Butterworth biquads, moving average in fixed point, numpy design script | Tested |
+| 30 | [Generator AVR](projects/30-generator-avr) | Cascaded voltage / field current PI, soft start, V/Hz, OEL (IEEE C50.13), loss of sensing | Tested |
+
+### Open research projects (31–35)
+
+Working, tested baselines that are meant to be continued: a thesis topic, a final-year project or a lab assignment. Each test reproduces the method's known failure cases honestly, and each README ends with the open problems and where to start on them.
+
+| # | Project | Baseline | Where it fails (shown by the tests) |
+|---|---|---|---|
+| 31 | [NILM load disaggregation](projects/31-nilm-load-disaggregation) | Event detection on P, Q, I₃ and nearest-neighbour classification, learning | Identical signatures, simultaneous events, loads under 25 W |
+| 32 | [11 kV feeder fault locator](projects/32-feeder-fault-locator) | Reactance, Takagi and load-compensated methods, candidates on every branch | Distributed load, laterals, high-impedance faults |
+| 33 | [Anti-islanding](projects/33-islanding-detection) | Passive relays, AFD and Sandia frequency shift | Non-detection zone of each method, THD cost |
+| 34 | [Battery EKF: SoC, R0, capacity](projects/34-battery-soc-soh-ekf) | 3-state EKF with sensor offset, R0 from steps, capacity from rest points. Continues 24 | LFP flat curve and hysteresis: confidently wrong |
+| 35 | [Arc-fault detection (AFDD)](projects/35-arc-fault-detection) | Shoulders + HF + randomness, IEC 62606 trip windows | Drill on a dimmer (false trip), arc behind an SMPS (missed) |
+
 <p>
   <img src="projects/07-traffic-light-controller/images/01_junction_layout.png" width="32%" alt="traffic junction layout">
   <img src="projects/11-wind-turbine-controller/images/wiring.png" width="32%" alt="wind turbine controller wiring">
   <img src="projects/08-water-tank-level-controller/images/wiring.png" width="32%" alt="water level controller wiring">
   <img src="projects/01-5v-regulated-power-supply/images/reference-schematic.png" width="32%" alt="5 V power supply schematic">
+  <img src="projects/19-three-phase-spwm-vf-inverter/images/wiring.png" width="32%" alt="three-phase inverter wiring">
+  <img src="projects/30-generator-avr/images/wiring.png" width="32%" alt="generator AVR wiring">
 </p>
 
 ## Repository layout
@@ -74,6 +110,8 @@ For an analog project (01 to 04), open the `.pdsprj` in its `proteus/` folder an
 
 For an Arduino project (05 to 15), open the project's README. Either the `.pdsprj` already points at the HEX, or the README tells you which HEX to put in the Arduino's **Program File** property. The `_sim_x5` / `_sim_x10` HEX files run the long timers faster, so a demo doesn't take 20 minutes.
 
+Projects 16 to 35 don't ship a `.pdsprj`. Each README has a "Building it in Proteus" section listing the parts (`ARDUINO UNO`, `VSINE` sources for the CT/PT signals, `VIRTUAL TERMINAL`, scope) and the values to set. Several of them need a plant that Proteus can't co-simulate with the firmware (a generator's inertia, an islanded RLC load, a battery), so their closed-loop behaviour is checked in the simulator test instead.
+
 To flash a real board:
 
 ```bash
@@ -92,7 +130,7 @@ tools/build_all.sh     # rebuild every HEX
 tools/test_all.sh      # run every simulator test
 ```
 
-The tests load the real compiled firmware into simavr (an AVR simulator), drive the inputs on a timeline (switches, sensor voltages, a PIR), and check the outputs every millisecond. For the traffic controller that includes checking that two crossing greens never light together. GitHub Actions runs the same two scripts on every push. The badge at the top shows the result.
+The tests load the real compiled firmware into simavr (an AVR simulator), drive the inputs on a timeline (switches, sensor voltages, a PIR), and check the outputs every millisecond. From project 16 on, the tests also feed the ADC with computed waveforms (mains voltage, CT currents with harmonics, fault phasors) and close the loop through plant models (swing equation, field circuit, buck converter, battery cell, RLC island). For the traffic controller that includes checking that two crossing greens never light together. GitHub Actions runs the same two scripts on every push. The badge at the top shows the result.
 
 The Arduino core (1.8.6) and every library are pinned to exact versions in `tools/build_firmware.sh`, so a rebuild next year produces the same firmware.
 

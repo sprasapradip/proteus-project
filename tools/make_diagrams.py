@@ -261,8 +261,115 @@ def scr():
         save_schematic(d, "03-scr-latch-circuit", "reference-schematic.png")
 
 
+def advanced_wiring():
+    """Projects 16-35: power systems, power electronics, DSP, open research."""
+    W = wiring
+    W("16-power-quality-analyzer", "wiring.png", "Power quality analyzer (IEC 61000-4-30 style)",
+      [("A0", "voltage: 230/9 V PT, divider, 2.5 V bias", ORG), ("A1", "current: SCT-013-030, 2.5 V bias", BLU)],
+      [("D0/D1", "serial 115200: CSV, 'h' harmonics, 'e' events", GRY)],
+      "Bias both inputs at 2.5 V (two 10k + 10 uF). Never connect mains to the board without the PT.")
+    W("17-mppt-solar-charge-controller", "wiring.png", "MPPT solar charge controller (synchronous buck)",
+      [("A0", "PV volts (100k / 6k8)", ORG), ("A1", "PV amps (ACS712-20A)", BLU), ("A2", "battery volts (100k / 22k)", ORG),
+       ("A3", "battery amps (ACS712-20A)", BLU), ("A4", "battery NTC 10k B3950", GRN)],
+      [("D9", "OC1A high-side gate -> IR2104 IN", RED), ("D10", "OC1B low-side gate", RED),
+       ("D8", "IR2104 SD (driver enable)", PUR), ("D0/D1", "CSV log 115200", GRY)],
+      "IR2104 bootstrap: 1 uF + UF4007. Gate resistors 10 R. Fuse the PV and the battery side.")
+    W("18-dc-motor-pid-autotune", "wiring.png", "DC motor speed PID with relay autotune",
+      [("D2", "encoder A (INT0)", GRN), ("D4", "encoder B (direction)", GRN)],
+      [("D9", "PWM 20 kHz -> H-bridge enable", RED), ("D7", "IN1", ORG), ("D8", "IN2", ORG),
+       ("D0/D1", "commands and CSV 115200", GRY)],
+      "L298N or BTS7960 bridge. Encoder pull-ups 4k7 to 5 V. Motor supply separate, shared GND.")
+    W("19-three-phase-spwm-vf-inverter", "wiring.png", "Three-phase SPWM V/f inverter",
+      [("A0", "speed pot 0-60 Hz", ORG), ("A1", "DC bus volts (divider)", ORG), ("A2", "DC-link current", BLU),
+       ("A3", "reset button", GRY), ("D2", "RUN (low = run)", GRN), ("D4", "DIR (low = reverse)", GRN),
+       ("D7", "FAULT in (desat / OC, active low)", RED)],
+      [("D6", "leg U -> IR2104 IN", PUR), ("D9", "leg V -> IR2104 IN", PUR), ("D11", "leg W -> IR2104 IN", PUR),
+       ("D8", "SD of all three drivers", RED), ("D12", "fault LED", RED), ("D13", "run LED", GRN)],
+      "Three IR2104 half-bridge drivers, IRF840 / IGBT legs, bootstrap per leg. Isolate the DC bus measurements.")
+    W("20-idmt-overcurrent-relay", "wiring.png", "IDMT overcurrent and earth-fault relay (50/51, 50N/51N)",
+      [("A0", "phase CT via interposing CT, 2.5 V bias", BLU), ("A1", "residual (earth) CT", BLU), ("D2", "reset button", GRY)],
+      [("D7", "trip relay (latched)", RED), ("D8", "pick-up LED", YEL), ("D9", "trip LED", RED),
+       ("D10", "phase flag", ORG), ("D11", "earth flag", GRN)],
+      "Burden: 50 mV per secondary amp. Trip relay drives the breaker shunt coil through a transistor and diode.")
+    W("21-ufls-rocof-relay", "wiring.png", "Under-frequency load shedding with ROCOF (81U/81O/81R)",
+      [("D2", "zero-crossing square wave (INT0)", GRN), ("A0", "bus voltage, rectified (230 V = 2.30 V)", ORG)],
+      [("D4..D7", "stage 1..4 shed relays", RED), ("D8", "81O over-frequency alarm", YEL),
+       ("D9", "loss of signal / blocked", PUR), ("D13", "heartbeat", GRY)],
+      "Zero-crossing detector: small transformer + LM393 with hysteresis, or an H11AA1.")
+    W("22-transformer-differential-relay", "wiring.png", "Transformer differential relay (87T)",
+      [("A0", "HV CT 50/1 A, burden 160 mV/A", BLU), ("A1", "LV CT 1000/1 A, burden 120 mV/A", BLU), ("D2", "reset", GRY)],
+      [("D7", "trip (latched)", RED), ("D9", "87T trip LED", RED), ("D10", "2nd harmonic (inrush) block", YEL),
+       ("D11", "5th harmonic block", ORG), ("D12", "high-set LED", PUR)],
+      "Both CT secondaries on a 2.5 V bias. Match the CT polarity marks or the relay sees through-current as a fault.")
+    W("23-apfc-relay", "wiring.png", "Automatic power factor correction relay (6 steps)",
+      [("A0", "phase voltage L1-N, 2.5 V bias", ORG), ("A1", "L1 current, CT 200/5 A, 2.5 V bias", BLU)],
+      [("D2..D7", "step contactors 5/10/10/20/20/20 kvar", PUR), ("D8", "alarm", RED),
+       ("D9", "leading LED", YEL), ("D13", "heartbeat", GRY)],
+      "Use capacitor-duty contactors with pre-charge resistors. Discharge time is enforced in firmware.")
+    W("24-bms-4s-lifepo4", "wiring.png", "4S LiFePO4 battery management system",
+      [("A0..A3", "cell taps 1..4 via 1:1 .. 1:4 dividers", ORG), ("A4", "pack current, 0.5 mohm + INA240A1", BLU),
+       ("A5", "cell NTC 10k B3950", GRN)],
+      [("D2", "charge MOSFET", RED), ("D3", "discharge MOSFET (back to back)", RED),
+       ("D4..D7", "balance cell 1..4 (bleed resistors)", PUR), ("D8", "alarm buzzer", YEL), ("D13", "status", GRY)],
+      "Common-source back-to-back MOSFETs need a gate driver referenced to their source. Fuse the pack.")
+    W("25-synchro-check-relay", "wiring.png", "Synchro-check relay and auto-synchroniser (25)",
+      [("D2", "bus zero crossings (INT0)", GRN), ("D3", "generator zero crossings (INT1)", GRN),
+       ("A0", "bus voltage, rectified", ORG), ("A1", "generator voltage, rectified", ORG),
+       ("D10", "mode: low = check only", GRY)],
+      [("D4/D5", "governor RAISE / LOWER", BLU), ("D6/D7", "AVR RAISE / LOWER", PUR),
+       ("D8", "breaker CLOSE (500 ms pulse)", RED), ("D9", "in-window LED", GRN), ("D13", "heartbeat", GRY)],
+      "Both zero-crossing detectors must have the same delay, or the angle measurement carries their difference.")
+    W("26-motor-protection-relay", "wiring.png", "Motor protection relay (49/46/48/50LR/37/66)",
+      [("A0", "phase A CT, 2.5 V bias", BLU), ("A1", "phase B CT", BLU), ("A2", "phase C CT", BLU), ("D2", "reset", GRY)],
+      [("D7", "trip (contactor interlock)", RED), ("D8", "thermal alarm", YEL), ("D9", "start inhibit", PUR)],
+      "CT 30/5 A. Burden so that FLC = 212 mV rms: a direct-on-line start at 6-8 x FLC still fits.")
+    W("27-micro-hydro-elc", "wiring.png", "Micro-hydro electronic load controller",
+      [("D2", "zero-crossing detector on the generator (both edges)", GRN)],
+      [("D9", "gate pulse -> MOC3021 -> BTA41 triac", RED), ("D8", "alarm (overload / no voltage)", YEL),
+       ("D13", "heartbeat", GRY)],
+      "Ballast heaters rated 1.2 x the turbine. RC snubber across the triac. One triac set per phase.")
+    W("28-distance-protection-mho", "wiring.png", "Distance protection relay, mho, 3 zones (21)",
+      [("A0", "PT secondary via isolating transformer (63.5 V = 1 V rms)", ORG),
+       ("A1", "CT secondary, 60 mV/A", BLU), ("D2", "reset", GRY)],
+      [("D7", "trip (latched)", RED), ("D8", "zone 1", ORG), ("D9", "zone 2", YEL), ("D10", "zone 3", GRN)],
+      "Both inputs on a 2.5 V bias. Line 10 ohm at 75 deg secondary is set in the firmware.")
+    W("29-dsp-filter-lab", "wiring.png", "DSP filter lab: FIR, notch, Butterworth, moving average",
+      [("A0", "signal in, 0-5 V (2.5 V bias)", ORG), ("D2", "mode button", GRY)],
+      [("D11", "filtered output, PWM 62.5 kHz -> 1k + 1uF", BLU), ("D0/D1", "mode '0'..'4', GAIN lines", GRY)],
+      "Put an analog anti-alias filter (fc < 500 Hz) in front of A0 for real signals: the lab shows why.")
+    W("30-generator-avr", "wiring.png", "Generator AVR with soft start, V/Hz and OEL",
+      [("A0", "terminal voltage from PT (1 pu = 1 V rms)", ORG), ("A1", "field current, shunt amp 0.5 V/A", BLU),
+       ("D4", "RUN (engine at speed)", GRN), ("D2", "reset", GRY)],
+      [("D3", "chopper gate (IGBT + freewheel diode)", RED), ("D7", "field breaker trip", RED),
+       ("D8", "limiter active (OEL / V/Hz)", YEL)],
+      "Field 10 ohm from an 80 V supply: ceiling 8 A. Freewheel diode across the field is essential.")
+    W("31-nilm-load-disaggregation", "wiring.png", "NILM: which appliance is on, from one meter",
+      [("A0", "voltage, 230 V = 1 V rms, 2.5 V bias", ORG), ("A1", "current, SCT-013, 60 mV/A", BLU)],
+      [("D0/D1", "EVENT / NILM lines, 'L<name>' learns", GRY)],
+      "Measure at the service entrance, after the energy meter. Research baseline: see the README's open problems.")
+    W("32-feeder-fault-locator", "wiring.png", "11 kV feeder fault locator (reactance, Takagi, compensated)",
+      [("A0", "PT 11 kV / 110 V, 6350 V = 1 V rms", ORG), ("A1", "CT, 3000 A = 1 V rms", BLU)],
+      [("D0/D1", "FAULT line with distance and candidates", GRY)],
+      "Feeder data (z1, laterals) are tables in the firmware. Research baseline.")
+    W("33-islanding-detection", "wiring.png", "Anti-islanding: passive protection + AFD / SFS",
+      [("A0", "PCC voltage, 230 V = 1 V rms, 2.5 V bias", ORG)],
+      [("D11", "current reference to the inverter's current loop", BLU), ("D7", "output relay (high = connected)", RED),
+       ("D0/D1", "'P' passive, 'A' AFD, 'S' SFS", GRY)],
+      "The D11 PWM needs an RC filter before the inverter's current controller. Research baseline.")
+    W("34-battery-soc-soh-ekf", "wiring.png", "Battery state estimation: EKF SoC, R0, capacity",
+      [("A0", "cell voltage via difference amp: (V - 2.5) x 2", ORG), ("A1", "current, 20 mV/A on 2.5 V bias", BLU)],
+      [("D0/D1", "SOC, R0, REST, CAP lines", GRY)],
+      "Continues project 24. Use a precision reference for the 2.5 V offset. Research baseline.")
+    W("35-arc-fault-detection", "wiring.png", "Series arc-fault detection (AFDD) baseline",
+      [("A0", "load current, 60 mV/A on 2.5 V bias", BLU), ("A1", "HF band-pass + envelope detector (mV)", PUR),
+       ("D2", "reset", GRY)],
+      [("D7", "trip -> breaker shunt release", RED), ("D0/D1", "AFD status, TRIP lines", GRY)],
+      "The HF front end (1-20 MHz band-pass, envelope) is analog. Research baseline: see open problems.")
+
+
 if __name__ == "__main__":
     all_wiring()
+    advanced_wiring()
     for f in (psu, flasher, scr):
         try:
             f()
