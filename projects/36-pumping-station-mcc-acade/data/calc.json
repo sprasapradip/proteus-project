@@ -1,0 +1,511 @@
+{
+ "system": {
+  "source_Sk_MVA": 250.0,
+  "source_kV": 11.0,
+  "tx_kVA": 250.0,
+  "tx_uk": 0.04,
+  "tx_Pk_kW": 3.25,
+  "tx_vector": "Dyn11",
+  "incomer": {
+   "tag": "W01",
+   "size": 240,
+   "pe": 120,
+   "length": 25.0,
+   "cores": "4C x 240 + 1C x 120 PE"
+  },
+  "ambient_C": 40,
+  "tray_cables": 8
+ },
+ "limits": {
+  "dv_run_pct": 5.0,
+  "dv_start_motor_pct": 15.0,
+  "dip_bus_pct": 10.0
+ },
+ "feeders": [
+  {
+   "tag": "P1",
+   "desc": "Raw water pump 1 (duty)",
+   "start": "SD",
+   "length": 35.0,
+   "cables": [
+    "W11",
+    "W12"
+   ],
+   "Ib": 66.0624689510643,
+   "I_branch": 38.14118423222827,
+   "KM_line": 40,
+   "KM_delta": 40,
+   "KM_star": 25,
+   "OL_setting": 38.1,
+   "OL_range": "28-40 A",
+   "breaker": {
+    "type": "MCCB, motor protection (magnetic only)",
+    "In": 100,
+    "Im": 900,
+    "i2t": 760000.0
+   },
+   "I_design": 38.1,
+   "size": 10,
+   "Iz": 56.3472,
+   "dv_run_pct": 1.2159130414573567,
+   "dv_start_pct": 6.100770323470521,
+   "dip_bus_pct": 1.934758018807103,
+   "S_adiabatic": 6.0963621587981445,
+   "k_temp_group": 0.6552,
+   "Zs": 0.11835775313379661,
+   "Ik1_min": 1846.0979041482678,
+   "Ia": 1080.0,
+   "cable": "2 x (4C x 10) Cu/XLPE/SWA"
+  },
+  {
+   "tag": "P2",
+   "desc": "Raw water pump 2 (standby)",
+   "start": "SD",
+   "length": 38.0,
+   "cables": [
+    "W21",
+    "W22"
+   ],
+   "Ib": 66.0624689510643,
+   "I_branch": 38.14118423222827,
+   "KM_line": 40,
+   "KM_delta": 40,
+   "KM_star": 25,
+   "OL_setting": 38.1,
+   "OL_range": "28-40 A",
+   "breaker": {
+    "type": "MCCB, motor protection (magnetic only)",
+    "In": 100,
+    "Im": 900,
+    "i2t": 760000.0
+   },
+   "I_design": 38.1,
+   "size": 10,
+   "Iz": 56.3472,
+   "dv_run_pct": 1.3037721324055398,
+   "dv_start_pct": 6.457857092441672,
+   "dip_bus_pct": 1.934758018807103,
+   "S_adiabatic": 6.0963621587981445,
+   "k_temp_group": 0.6552,
+   "Zs": 0.12634629884529536,
+   "Ik1_min": 1729.3739666054023,
+   "Ia": 1080.0,
+   "cable": "2 x (4C x 10) Cu/XLPE/SWA"
+  },
+  {
+   "tag": "P3",
+   "desc": "Booster pump (VFD)",
+   "start": "VFD",
+   "length": 50.0,
+   "cables": [
+    "W31"
+   ],
+   "Ib": 37.053033921352416,
+   "breaker": {
+    "type": "MCCB (VFD input, per drive manual)",
+    "In": 63,
+    "Im": 630,
+    "i2t": 400000.0
+   },
+   "motor_FLC": 40.169847951207366,
+   "I_design": 63,
+   "size": 16,
+   "Iz": 75.348,
+   "dv_run_pct": 1.3115482450319629,
+   "dv_start_pct": 0.0,
+   "dip_bus_pct": 0.0,
+   "S_adiabatic": 4.422765958277454,
+   "k_temp_group": 0.6552,
+   "Zs": 0.19425382731438917,
+   "Ik1_min": 1124.8169625320675,
+   "Ia": 756.0,
+   "cable": "4C x 16 Cu/XLPE screened (VFD rated)"
+  },
+  {
+   "tag": "P4",
+   "desc": "Backwash blower",
+   "start": "DOL",
+   "length": 25.0,
+   "cables": [
+    "W41"
+   ],
+   "Ib": 14.603547306423328,
+   "breaker": {
+    "type": "MPCB (thermal-magnetic)",
+    "range": "11.0-16.0 A",
+    "Ir": 14.6,
+    "Im": 208.0,
+    "i2t": 100000.0
+   },
+   "KM_line": 16,
+   "I_design": 14.6,
+   "size": 2.5,
+   "Iz": 23.5872,
+   "dv_run_pct": 1.4229576027950608,
+   "dv_start_pct": 5.02555192187025,
+   "dip_bus_pct": 1.2830733108867352,
+   "S_adiabatic": 2.211382979138727,
+   "k_temp_group": 0.6552,
+   "Zs": 0.573893264570535,
+   "Ik1_min": 380.7328182593525,
+   "Ia": 249.6,
+   "cable": "4C x 2.5 Cu/XLPE/SWA"
+  },
+  {
+   "tag": "P5",
+   "desc": "Chlorine dosing pump",
+   "start": "DOL",
+   "length": 20.0,
+   "cables": [
+    "W51"
+   ],
+   "Ib": 4.636132861084989,
+   "breaker": {
+    "type": "MPCB (thermal-magnetic)",
+    "range": "3.5-5.0 A",
+    "Ir": 4.6,
+    "Im": 65.0,
+    "i2t": 100000.0
+   },
+   "KM_line": 7,
+   "I_design": 4.6,
+   "size": 2.5,
+   "Iz": 23.5872,
+   "dv_run_pct": 0.4925522383455589,
+   "dv_start_pct": 1.2608336324010667,
+   "dip_bus_pct": 0.3782372519036954,
+   "S_adiabatic": 2.211382979138727,
+   "k_temp_group": 0.6552,
+   "Zs": 0.4629344694941836,
+   "Ik1_min": 471.98904898730007,
+   "Ia": 78.0,
+   "cable": "4C x 2.5 Cu/XLPE/SWA"
+  },
+  {
+   "tag": "DB1",
+   "desc": "Lighting and small power DB",
+   "start": "FDR",
+   "length": 30.0,
+   "cables": [
+    "W61"
+   ],
+   "Ib": 21.650635094610966,
+   "breaker": {
+    "type": "MCB C-curve 4P",
+    "In": 25,
+    "Im": 250,
+    "i2t": 100000.0
+   },
+   "I_design": 25,
+   "size": 4,
+   "Iz": 32.1048,
+   "dv_run_pct": 1.6886199957265204,
+   "dv_start_pct": 0.0,
+   "dip_bus_pct": 0.0,
+   "S_adiabatic": 2.211382979138727,
+   "k_temp_group": 0.6552,
+   "Zs": 0.4335334066498486,
+   "Ik1_min": 503.9980694647498,
+   "Ia": 300.0,
+   "cable": "4C x 4 Cu/XLPE/SWA"
+  }
+ ],
+ "checks": [
+  [
+   "Incomer W01: Ib <= In <= Iz",
+   "361 <= 400 <= 583 A",
+   true
+  ],
+  [
+   "P1: In or Ir <= Iz",
+   "38.1 <= 56.3 A",
+   true
+  ],
+  [
+   "P1: voltage drop running <= 5.0 %",
+   "1.22 %",
+   true
+  ],
+  [
+   "P1: voltage at motor during start >= 85 %",
+   "drop 6.10 %",
+   true
+  ],
+  [
+   "P1: busbar dip during start <= 10.0 %",
+   "1.93 %",
+   true
+  ],
+  [
+   "P1: adiabatic S >= sqrt(I2t)/k",
+   "10 >= 6.1 mm2",
+   true
+  ],
+  [
+   "P1: TN disconnection Ik1min >= 1.2 Im",
+   "1846 >= 1080 A",
+   true
+  ],
+  [
+   "P1: breaker Icu >= Ik at busbar",
+   "Icu 25 kA >= 8.65 kA",
+   true
+  ],
+  [
+   "P1: line/delta contactor AC-3 >= In/sqrt3",
+   "40 >= 38.1 A",
+   true
+  ],
+  [
+   "P1: star contactor AC-3 >= In/3",
+   "25 >= 22.0 A",
+   true
+  ],
+  [
+   "P1: overload range covers In/sqrt3",
+   "38.1 A in 28-40 A",
+   true
+  ],
+  [
+   "P1: MCCB Im above 12 x FLC (transition peak)",
+   "900 >= 793 A",
+   true
+  ],
+  [
+   "P2: In or Ir <= Iz",
+   "38.1 <= 56.3 A",
+   true
+  ],
+  [
+   "P2: voltage drop running <= 5.0 %",
+   "1.30 %",
+   true
+  ],
+  [
+   "P2: voltage at motor during start >= 85 %",
+   "drop 6.46 %",
+   true
+  ],
+  [
+   "P2: busbar dip during start <= 10.0 %",
+   "1.93 %",
+   true
+  ],
+  [
+   "P2: adiabatic S >= sqrt(I2t)/k",
+   "10 >= 6.1 mm2",
+   true
+  ],
+  [
+   "P2: TN disconnection Ik1min >= 1.2 Im",
+   "1729 >= 1080 A",
+   true
+  ],
+  [
+   "P2: breaker Icu >= Ik at busbar",
+   "Icu 25 kA >= 8.65 kA",
+   true
+  ],
+  [
+   "P2: line/delta contactor AC-3 >= In/sqrt3",
+   "40 >= 38.1 A",
+   true
+  ],
+  [
+   "P2: star contactor AC-3 >= In/3",
+   "25 >= 22.0 A",
+   true
+  ],
+  [
+   "P2: overload range covers In/sqrt3",
+   "38.1 A in 28-40 A",
+   true
+  ],
+  [
+   "P2: MCCB Im above 12 x FLC (transition peak)",
+   "900 >= 793 A",
+   true
+  ],
+  [
+   "P3: In or Ir <= Iz",
+   "63.0 <= 75.3 A",
+   true
+  ],
+  [
+   "P3: voltage drop running <= 5.0 %",
+   "1.31 %",
+   true
+  ],
+  [
+   "P3: voltage at motor during start >= 85 %",
+   "drop 0.00 %",
+   true
+  ],
+  [
+   "P3: busbar dip during start <= 10.0 %",
+   "0.00 %",
+   true
+  ],
+  [
+   "P3: adiabatic S >= sqrt(I2t)/k",
+   "16 >= 4.4 mm2",
+   true
+  ],
+  [
+   "P3: TN disconnection Ik1min >= 1.2 Im",
+   "1125 >= 756 A",
+   true
+  ],
+  [
+   "P3: breaker Icu >= Ik at busbar",
+   "Icu 25 kA >= 8.65 kA",
+   true
+  ],
+  [
+   "P4: In or Ir <= Iz",
+   "14.6 <= 23.6 A",
+   true
+  ],
+  [
+   "P4: voltage drop running <= 5.0 %",
+   "1.42 %",
+   true
+  ],
+  [
+   "P4: voltage at motor during start >= 85 %",
+   "drop 5.03 %",
+   true
+  ],
+  [
+   "P4: busbar dip during start <= 10.0 %",
+   "1.28 %",
+   true
+  ],
+  [
+   "P4: adiabatic S >= sqrt(I2t)/k",
+   "2.5 >= 2.2 mm2",
+   true
+  ],
+  [
+   "P4: TN disconnection Ik1min >= 1.2 Im",
+   "381 >= 250 A",
+   true
+  ],
+  [
+   "P4: breaker Icu >= Ik at busbar",
+   "Icu 25 kA >= 8.65 kA",
+   true
+  ],
+  [
+   "P4: contactor AC-3 >= FLC",
+   "16 >= 14.6 A",
+   true
+  ],
+  [
+   "P5: In or Ir <= Iz",
+   "4.6 <= 23.6 A",
+   true
+  ],
+  [
+   "P5: voltage drop running <= 5.0 %",
+   "0.49 %",
+   true
+  ],
+  [
+   "P5: voltage at motor during start >= 85 %",
+   "drop 1.26 %",
+   true
+  ],
+  [
+   "P5: busbar dip during start <= 10.0 %",
+   "0.38 %",
+   true
+  ],
+  [
+   "P5: adiabatic S >= sqrt(I2t)/k",
+   "2.5 >= 2.2 mm2",
+   true
+  ],
+  [
+   "P5: TN disconnection Ik1min >= 1.2 Im",
+   "472 >= 78 A",
+   true
+  ],
+  [
+   "P5: breaker Icu >= Ik at busbar",
+   "Icu 25 kA >= 8.65 kA",
+   true
+  ],
+  [
+   "P5: contactor AC-3 >= FLC",
+   "7 >= 4.6 A",
+   true
+  ],
+  [
+   "DB1: In or Ir <= Iz",
+   "25.0 <= 32.1 A",
+   true
+  ],
+  [
+   "DB1: voltage drop running <= 5.0 %",
+   "1.69 %",
+   true
+  ],
+  [
+   "DB1: voltage at motor during start >= 85 %",
+   "drop 0.00 %",
+   true
+  ],
+  [
+   "DB1: busbar dip during start <= 10.0 %",
+   "0.00 %",
+   true
+  ],
+  [
+   "DB1: adiabatic S >= sqrt(I2t)/k",
+   "4 >= 2.2 mm2",
+   true
+  ],
+  [
+   "DB1: TN disconnection Ik1min >= 1.2 Im",
+   "504 >= 300 A",
+   true
+  ],
+  [
+   "DB1: breaker Icu >= Ik at busbar",
+   "Icu 25 kA >= 8.65 kA",
+   true
+  ],
+  [
+   "Panel fan airflow >= 3.1 P/dT",
+   "300 >= 244 m3/h",
+   true
+  ]
+ ],
+ "short_circuit": {
+  "Zq": 0.0007039739480328166,
+  "Zt": 0.026158281907982923,
+  "Zinc": 0.002748313118987718,
+  "Ik_bus_kA": 8.651320721361808,
+  "R_over_X": 0.38108508583261463,
+  "kappa": 1.3324040287992462,
+  "ip_bus_kA": 16.301716926309364,
+  "tx_In_A": 360.8439182435161
+ },
+ "incomer": {
+  "In": 400,
+  "Iz": 583.3100000000001,
+  "Ib": 360.8439182435161,
+  "size": 240,
+  "ok": true,
+  "I_run": 144.005818134536,
+  "pf": 0.8828610712179533,
+  "dv_pct": 0.19089031372855375
+ },
+ "panel": {
+  "P_loss_W": 787.0,
+  "dT_K": 10.0,
+  "airflow_m3h": 243.97000000000003,
+  "fan_m3h": 300
+ }
+}

@@ -3,7 +3,7 @@
 [![firmware](https://github.com/sprasapradip/proteus-project/actions/workflows/firmware.yml/badge.svg)](https://github.com/sprasapradip/proteus-project/actions/workflows/firmware.yml)
 ![Proteus 8](https://img.shields.io/badge/Proteus-8.x-0b7a75)
 ![Arduino Uno](https://img.shields.io/badge/Arduino-Uno%20%2F%20ATmega328P-00979D)
-![Projects](https://img.shields.io/badge/projects-35-1f6feb)
+![Projects](https://img.shields.io/badge/projects-37-1f6feb)
 ![License](https://img.shields.io/badge/license-All%20rights%20reserved-d62828)
 
 Electronics projects I've designed and simulated in Proteus. They start with my first power supply and op-amp circuits from 2023 and go up to firmware for real installations, like the traffic controller for 8 junctions. Every microcontroller project comes with its source, a ready HEX file for Proteus, wiring diagrams and an automatic simulator test.
@@ -64,6 +64,20 @@ Working, tested baselines that are meant to be continued: a thesis topic, a fina
 | 34 | [Battery EKF: SoC, R0, capacity](projects/34-battery-soc-soh-ekf) | 3-state EKF with sensor offset, R0 from steps, capacity from rest points. Continues 24 | LFP flat curve and hysteresis: confidently wrong |
 | 35 | [Arc-fault detection (AFDD)](projects/35-arc-fault-detection) | Shoulders + HF + randomness, IEC 62606 trip windows | Drill on a dimmer (false trip), arc behind an SMPS (missed) |
 
+### AutoCAD Electrical drawing sets (36–37)
+
+Complete electrical design drawing sets as AutoCAD 2018 DXF, with AutoCAD Electrical attributes, cross-references and wire numbers. Each set is generated from its design calculations. An independent checker reads the DXF back, rebuilds the wiring netlist from the geometry and fails on any error, and its `--selftest` proves it catches injected mistakes.
+
+| # | Project | Drawing set | Engineering checked from the drawings |
+|---|---|---|---|
+| 36 | [Water pumping station 400 V MCC](projects/36-pumping-station-mcc-acade) | 14 sheets: SLD, star-delta / VFD / DOL power, ladder control, PLC I/O, terminal plan, panel GA, BOM, cable schedule | Star-delta phase sequence, interlocks, cross-references, contact numbers against catalogue data, wire numbers, terminals, BOM. Cable sizing, voltage drop and disconnection to IEC 60364 (81 checks) |
+| 37 | [11/0.433 kV 500 kVA substation](projects/37-substation-11kv-earthing-acade) | 8 sheets: SLD, HV protection, time-current coordination, earthing layout, site GA, APFC, schedule | IEEE 80 earthing recomputed from the drawn grid (validated against IEEE 80 Annex B), relay grading over the full current range, clearances, separate LV earth (32 checks) |
+
+<p>
+  <img src="projects/36-pumping-station-mcc-acade/images/PS-MCC-05.png" width="49%" alt="MCC control ladder">
+  <img src="projects/37-substation-11kv-earthing-acade/images/SS-500-04.png" width="49%" alt="substation protection coordination">
+</p>
+
 <p>
   <img src="projects/07-traffic-light-controller/images/01_junction_layout.png" width="32%" alt="traffic junction layout">
   <img src="projects/11-wind-turbine-controller/images/wiring.png" width="32%" alt="wind turbine controller wiring">
@@ -94,7 +108,8 @@ proteus-project/
 │   ├── build_all.sh           rebuilds every HEX in the repo
 │   ├── test_all.sh            runs every simulator test
 │   ├── make_diagrams.py       redraws the PNG diagrams
-│   └── sim/simtest.h          small simavr helper the tests share
+│   ├── sim/simtest.h          small simavr helper the tests share
+│   └── cad/                   DXF drawing library + DXF reader / netlist checker (projects 36-37)
 └── .github/workflows/         CI: build everything and run the tests on every push
 ```
 

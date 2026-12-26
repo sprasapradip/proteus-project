@@ -1,0 +1,18 @@
+tag,equipment,rating
+TX1,Distribution transformer,"500 kVA, 11/0.433 kV, Dyn11, uk 4.75 %"
+Q2,Isolator / earthing switch,"630 A, 12 kV"
+Q1,Vacuum circuit breaker,"VCB 630 A, 20 kA 3 s"
+CT1,Protection CTs (3),"50/1 A, 5P10"
+F51,Overcurrent / earth-fault relay,I> 50 A TMS 0.92 IEC EI; I>> 800 A; Ie> 10 A TMS 0.10
+FA1,Surge arresters (3),"9 kV, 10 kA (MOV, class DH)"
+Q0,LV main ACB,"ACB 800 A, Ir 680 A, tr 2.5 s, Isd 4080 A, tsd 0.2 s"
+CT2,Metering CTs (3),"800/5 A, cl.1"
+PM1,Tariff / power meter,"kWh kVArh kVA MD, cl. 0.5S"
+Q11,"Feeder 1, village N","MCCB 250 A, 36 kA"
+Q12,Feeder 2,"MCCB 160 A, 36 kA"
+Q13,Feeder 3,"MCCB 160 A, 36 kA"
+Q14,"Feeder 4, streetlights","MCCB 100 A, 36 kA"
+Q20,APFC incomer MCCB,"400 A, 36 kA"
+C1,APFC panel,"150 kvar, 4 steps, 7 % detuned"
+E1,Earth grid,"18 x 14 m, 2.0 m mesh, Cu 70 mm2, 16 rods"
+E2,LV neutral electrode,"2 rods 3 m, >= 20 m from E1"

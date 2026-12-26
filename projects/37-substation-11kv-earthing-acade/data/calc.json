@@ -1,0 +1,287 @@
+{
+ "site": {
+  "hv_kV": 11.0,
+  "Sk_MVA": 250.0,
+  "hv_xr": 10.0,
+  "i0x3_A": 3000.0,
+  "fault_s": 0.5,
+  "split_factor": 1.0,
+  "tx_kVA": 500.0,
+  "lv_V": 433.0,
+  "uk": 0.0475,
+  "Pk_kW": 5.5,
+  "vector": "Dyn11",
+  "soil_ohm_m": 100.0,
+  "gravel_ohm_m": 3000.0,
+  "gravel_m": 0.1,
+  "grid_depth_m": 0.6,
+  "grid_Lx": 18.0,
+  "grid_Ly": 14.0,
+  "rod_len_m": 3.0,
+  "conductor_mm2": 70.0,
+  "load_kVA": 400.0,
+  "load_pf": 0.8,
+  "target_pf": 0.95,
+  "detune": 0.07,
+  "cap_V": 525.0
+ },
+ "checks": [
+  [
+   "LV ACB Icu >= Ik\" at the LV busbar",
+   "50 kA >= 14.05 kA",
+   true
+  ],
+  [
+   "LV ACB Icm >= ip",
+   "105 kA >= 29.8 kA",
+   true
+  ],
+  [
+   "Outgoing MCCB Icu >= Ik\"",
+   "36 kA >= 14.05 kA",
+   true
+  ],
+  [
+   "HV VCB breaking >= Ik\" at 11 kV",
+   "20 kA >= 13.12 kA",
+   true
+  ],
+  [
+   "ACB Ir >= transformer LV In",
+   "680 >= 667 A",
+   true
+  ],
+  [
+   "ACB Ir <= ACB In",
+   "680 <= 800 A",
+   true
+  ],
+  [
+   "ACB long-time band",
+   "tr = 2.5 s at 6 x Ir",
+   true
+  ],
+  [
+   "Grading margin >= 0.3 s over the whole range (pickup .. max LV fault)",
+   "minimum 0.35 s",
+   true
+  ],
+  [
+   "Relay pickup above transformer HV In",
+   "I> 50 A > 26.2 A",
+   true
+  ],
+  [
+   "Grading margin at the max LV fault >= 0.3 s",
+   "0.61 - 0.26 = 0.35 s",
+   true
+  ],
+  [
+   "High-set above 1.4 x LV through-fault (referred to HV)",
+   "I>> 800 >= 774 A",
+   true
+  ],
+  [
+   "High-set above magnetising inrush (12 x In)",
+   "800 >= 315 A",
+   true
+  ],
+  [
+   "No trip on inrush within 0.1 s",
+   "t = 1.90 s at 315 A",
+   true
+  ],
+  [
+   "Relay clears transformer through-fault before 2 s withstand (IEC 60076-5)",
+   "t = 0.61 s at 552 A",
+   true
+  ],
+  [
+   "High-set below HV fault level at the transformer",
+   "800 < 13122 A",
+   true
+  ],
+  [
+   "Earth fault cleared within the earthing design time",
+   "0.12 s <= 0.5 s",
+   true
+  ],
+  [
+   "Earth conductor >= IEEE 80 Eq. 37 minimum (1 s, 250 C joints)",
+   "70 >= 17.7 mm2",
+   true
+  ],
+  [
+   "Mesh voltage Em <= 0.9 x tolerable touch (70 kg)",
+   "811 <= 0.9 x 921 V",
+   true
+  ],
+  [
+   "Step voltage Es <= 0.9 x tolerable step (70 kg)",
+   "1305 <= 0.9 x 3020 V",
+   true
+  ],
+  [
+   "Grid resistance <= 5 ohm (distribution substation practice)",
+   "2.91 ohm",
+   true
+  ],
+  [
+   "LV neutral earthing: GPR > 1200 V, so a separate LV electrode >= 20 m away (IEC 61936-1 / EN 50522)",
+   "GPR 9018 V -> separate E2",
+   true
+  ],
+  [
+   "Capacitor bank >= kvar needed for pf 0.95",
+   "150 >= 135 kvar",
+   true
+  ],
+  [
+   "Power factor after correction >= target",
+   "0.963",
+   true
+  ],
+  [
+   "Capacitor rated voltage >= U/(1-p) with 7 % reactor",
+   "525 >= 466 V",
+   true
+  ],
+  [
+   "Detuned frequency below the 5th harmonic (250 Hz)",
+   "189 Hz",
+   true
+  ],
+  [
+   "Step MCCB >= 1.43 x capacitor current (IEC 60831)",
+   "50 >= 48, 50 >= 48, 100 >= 95, 100 >= 95",
+   true
+  ],
+  [
+   "Sum of outgoing MCCB below ACB Ir x 1.25 (diversity)",
+   "670 <= 850 A",
+   true
+  ]
+ ],
+ "sc": {
+  "In_hv": 26.243194054073896,
+  "In_lv": 666.6862230827088,
+  "Ik_hv_kA": 13.121597027036948,
+  "Ik_lv_kA": 14.051722218060359,
+  "ip_lv_kA": 29.813787940605966,
+  "Ik_lv_ref_A": 553.1268836745577,
+  "rx": 0.23772708575399976,
+  "kappa": 1.5002809832494821
+ },
+ "acb": {
+  "In": 800,
+  "Ir": 680,
+  "Isd_x": 6,
+  "tsd": 0.2,
+  "Ii": "OFF",
+  "tr": 2.5,
+  "Isd": 4080
+ },
+ "relay": {
+  "ct": 50,
+  "Is": 50,
+  "tms": 0.92,
+  "curve": "EI",
+  "Ihs": 800,
+  "Ie": 10.0,
+  "tms_e": 0.1,
+  "inrush_A": 314.91832864888676,
+  "t_hv_at_lv": 0.6063614910937308,
+  "t_acb": 0.26,
+  "margin": 0.3463614910937308,
+  "margin_min": 0.3532882771126722,
+  "I_withstand": 552.4882958752399,
+  "t_at_withstand": 0.6077755960899008,
+  "t_inrush": 1.9033126736482158,
+  "t_ef": 0.11585863722819696
+ },
+ "earthing": {
+  "Ta": 0.03183098861837907,
+  "Df": 1.0313398941361458,
+  "IG": 3094.0196824084373,
+  "Cs": 0.7000000000000001,
+  "Etouch": 921.43084656419,
+  "Estep": 3019.628798379032,
+  "d": 0.009440697438826296,
+  "A_min_mm2": 17.681905046385534,
+  "nx": 10,
+  "ny": 8,
+  "LC": 284.0,
+  "LR": 48.0,
+  "LT": 332.0,
+  "A": 252.0,
+  "D": 2.0,
+  "Rg": 2.914716759290228,
+  "n": 8.91001054161253,
+  "Kii": 1.0,
+  "Kh": 1.2649110640673518,
+  "Km": 0.4889656866154924,
+  "Ki": 1.9626815601586545,
+  "LM": 366.10407764159294,
+  "Em": 811.0483248582456,
+  "Ks": 0.5455166348014375,
+  "LS": 253.8,
+  "Es": 1305.236755111984,
+  "GPR": 9018.191021889701,
+  "Lx": 18.0,
+  "Ly": 14.0,
+  "D_x": 2.0,
+  "D_y": 2.0,
+  "rods": 16,
+  "lv_separate": true
+ },
+ "apfc": {
+  "P_kW": 320.0,
+  "Qc_need": 134.8210863427637,
+  "steps": [
+   25,
+   25,
+   50,
+   50
+  ],
+  "Qc": 150,
+  "Uc": 465.5913978494624,
+  "f_tune": 188.9822365046136,
+  "Sk_lv_kVA": 10538.482521122316,
+  "h_res_plain": 8.381918046653489,
+  "pf_after": 0.962650940153899,
+  "step_I": [
+   33.334311154135435,
+   33.334311154135435,
+   66.66862230827087,
+   66.66862230827087
+  ],
+  "step_mccb": [
+   50,
+   50,
+   100,
+   100
+  ]
+ },
+ "outgoing": [
+  {
+   "tag": "Q11",
+   "In": 250,
+   "desc": "Feeder 1, village N"
+  },
+  {
+   "tag": "Q12",
+   "In": 160,
+   "desc": "Feeder 2"
+  },
+  {
+   "tag": "Q13",
+   "In": 160,
+   "desc": "Feeder 3"
+  },
+  {
+   "tag": "Q14",
+   "In": 100,
+   "desc": "Feeder 4, streetlights"
+  }
+ ]
+}
